@@ -32,10 +32,9 @@ GA END (remove this line to turn on) -->
 :root{color-scheme:light;--top:#9ba8f2;--bottom:#7458b4;--pink:#df63a0;--pink-dark:#c94e8b;--ink:#fff;--soft:rgba(255,255,255,.82)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{min-height:100vh;color:var(--ink);font:16px/1.45 Outfit,"Segoe UI",system-ui,sans-serif;overflow-x:clip;
-  background:linear-gradient(180deg,var(--top) 0%,#8f8fe0 45%,var(--bottom) 100%) fixed}
+body{min-height:100vh;color:var(--ink);font:16px/1.45 Outfit,"Segoe UI",system-ui,sans-serif;overflow-x:clip;background:var(--bottom)}
 /* soft cloud layer: plain CSS, no images */
-.sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;background:linear-gradient(180deg,var(--top) 0%,#8f8fe0 45%,var(--bottom) 100%)}
 .sky span{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0));filter:blur(6px)}
 .sky span:nth-child(1){width:520px;height:180px;left:-160px;top:6%}
 .sky span:nth-child(2){width:420px;height:150px;right:-140px;top:22%}
@@ -73,9 +72,9 @@ h1{font-size:28px;line-height:1.1;margin:0 0 6px;font-weight:700}
 .widget{margin-bottom:12px;border-radius:12px;overflow:hidden}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .tile{display:grid;justify-items:center;gap:4px;padding:10px 6px;min-height:44px;border:0;border-radius:14px;background:rgba(255,255,255,.18);color:#fff;font:600 14px/1.2 inherit;font-family:inherit;cursor:pointer}
-.tile.on{background:#fff;color:var(--pink-dark)}
+.tile.on,.tile.on:hover{background:#fff;color:var(--pink-dark)}
 .tiles{margin-bottom:12px}
-.video.ig{aspect-ratio:auto;height:560px;background:#fff}
+.video.ig{aspect-ratio:auto;height:460px;background:#fff}
 .sub{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:44px;padding:0 16px;border-radius:99px;background:rgba(255,255,255,.2);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
 .sub:hover{background:rgba(255,255,255,.3)}
 .card .live{margin-bottom:10px}
@@ -202,6 +201,11 @@ document.getElementById("links").innerHTML = LINKS.filter(inWindow).filter(l => 
 }).join("");
 
 document.querySelectorAll('.btn.todo').forEach(a => a.addEventListener('click', e => { e.preventDefault(); toast("This button still needs its link"); }));
+
+// Size the Instagram frame to its grid: header plus two rows of three squares.
+const igBox = document.querySelector(".video.ig");
+const fitIg = () => { if (igBox) igBox.style.height = Math.round(165 + igBox.clientWidth * 2 / 3) + "px"; };
+fitIg(); addEventListener("resize", fitIg);
 
 document.getElementById("igtabs")?.addEventListener("click", e => {
   const b = e.target.closest(".tile"); if (!b) return;
